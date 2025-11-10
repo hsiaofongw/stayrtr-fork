@@ -3,8 +3,9 @@
 ###############
 ARG src_dir="/stayrtr"
 
-FROM golang:alpine as builder
+FROM --platform=$BUILDPLATFORM golang:alpine as builder
 ARG src_dir
+ARG TARGETARCH
 
 RUN apk --update --no-cache add git make && \
     mkdir -p ${src_dir}
@@ -12,7 +13,7 @@ RUN apk --update --no-cache add git make && \
 WORKDIR ${src_dir}
 COPY . .
 
-RUN SUFFIX= make build-all
+RUN SUFFIX= GOARCH=$TARGETARCH make build-all
 
 ################
 # Keygen stage #
